@@ -1,0 +1,15 @@
+{
+  "name": "GeoLand",
+  "short_name": "GeoLand",
+  "start_url": "joel.html",
+  "display": "standalone",
+  "background_color": "#add8e6",
+  "theme_color": "#006400",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
