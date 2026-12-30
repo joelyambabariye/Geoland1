@@ -1,0 +1,921 @@
+<!DOCTYPE html>   <html>  
+  <head> 
+   <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#006400">
+    <style>    
+
+      h1{    
+        color: darkgreen;    
+      }    
+      h2, h3{    
+        margin:5px 0;    
+        color:blue;    
+      }    
+      input{    
+        padding:10px;    
+        border-radius:5px;    
+      }    
+      button{    
+        background-color:green;    
+        color:white;    
+        padding:12px;    
+        border-radius:8px;    
+      }    
+      #result ,#hectare ,#perimeter , #triangle,    
+      #trianglehectare,#triangleperimeter,    
+      #triangleperimeter2,#parallelogramarea,    
+      #parallelogramhectare,#parallelogramperimeter,    
+      #trapeziumarea,#trapeziumhectare,    
+      #trapeziumperimeter,#circlearea,#circlehectare,    
+      #circleperimeter,#polygonarea,  
+#polygonhectare,  
+#polygonperimeter{    
+        background-color:darkgreen;    
+        color:white;    
+        font-size:25px;    
+        font-weight:bold;    
+        border-radius:8px;   
+}  
+ select{  
+  padding:12px;  
+  background-color:darkgreen;  
+  color:white;  
+  border-radius:8px;  
+  font-size:18px;  
+}   
+  #rectangle{  
+    display:block;  
+    }  
+    .resultbox{  
+      display:none;  
+    }  
+#welcome{
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(
+      rgba(0,0,0,0.4),
+      rgba(0,50,0,0.7)
+    ),
+    url("land.jpg");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  z-index:1000;
+}
+
+.logo{
+  background:darkgreen;
+  color:white;
+  border:4px solid gold;
+  border-radius:50%;
+  width:180px;
+  height:180px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.logo-icon{
+  font-size:55px;
+}
+
+.logo h1{
+  color:white;
+  font-size:25px;
+  margin:0;
+}
+
+.logo p{
+  margin:5px;
+}
+#welcome{
+  position:fixed;
+  inset:0;
+
+  background:
+    radial-gradient(ellipse at 10% 100%,
+      #26752d 0%, #26752d 32%,
+      transparent 33%),
+    radial-gradient(ellipse at 90% 100%,
+      #469c39 0%, #469c39 40%,
+      transparent 41%),
+    radial-gradient(ellipse at 50% 100%,
+      #80bb50 0%, #80bb50 55%,
+      transparent 56%),
+    linear-gradient(to bottom,
+      #2196f3, #87ceeb 45%,
+      #b5d98a 65%, #388e3c);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  z-index:1000;
+}
+body{
+  font-family:Arial, sans-serif;
+  text-align:center;
+  margin:0;
+  padding:15px;
+  background-color:#e8f5e9;
+}
+input{
+  width:75%;
+  max-width:280px;
+  padding:12px;
+  border:2px solid darkgreen;
+  border-radius:10px;
+  font-size:18px;
+}
+
+button{
+  background-color:darkgreen;
+  color:white;
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  margin:5px;
+}
+
+button:active{
+  background-color:green;
+  
+}.shaperesult{
+  background:white;
+  padding:15px;
+  margin:15px auto;
+  max-width:350px;
+  border:2px solid darkgreen;
+  border-radius:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.shaperesult h2{
+  color:darkgreen;
+}
+
+.shaperesult p{
+  padding:8px;
+  margin:8px 0;
+}
+#shapeimage{
+  background:white;
+  border:2px solid darkgreen;
+  border-radius:15px;
+  padding:10px;
+  margin:15px auto;
+  max-width:350px;
+}
+
+#shapeimage svg{
+  width:100%;
+  max-width:300px;
+  height:auto;
+}
+.appTitle{
+  color:darkgreen;
+  font-size:28px;
+  margin:10px 0 5px;
+}
+
+.subtitle{
+  color:#555;
+  font-size:16px;
+  margin:0 0 20px;
+}
+ #shape{
+  width:85%;
+  max-width:320px;
+  padding:14px;
+  background-color:darkgreen;
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  border:2px solid gold;
+  border-radius:12px;
+}  
+ button[onclick="calculateShape()"]{
+  background-color:darkgreen;
+  color:white;
+  font-weight:bold;
+}
+
+#addbutton{
+  background-color:#1565c0;
+  color:white;
+}
+
+button[onclick="resetcalculator()"]{
+  background-color:#c62828;
+  color:white;
+}  
+*{
+  box-sizing:border-box;
+}
+
+body{
+  overflow-x:hidden;
+}
+
+#shapeimage svg{
+  max-width:100%;
+}   
+ #shapeimage{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:15px auto;
+}     
+   #shapeimage{
+  width:100%;
+  max-width:350px;
+  margin:15px auto;
+  text-align:center;
+}
+
+#shapeimage svg{
+  display:block;
+  margin:0 auto;
+} 
+      .welcome-features{
+  background:rgba(0,80,0,0.75);
+  padding:10px 20px;
+  border-radius:12px;
+  margin:10px;
+  width:85%;
+  max-width:320px;
+}
+
+.welcome-features p{
+  color:white;
+  font-size:16px;
+  margin:12px 0;
+}
+
+.welcome-description{
+  color:white;
+  font-size:14px;
+  max-width:300px;
+  padding:5px;
+  line-height:1.5;
+}
+ .app-header{
+  background: darkgreen;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.app-header h2{
+  color: white;
+  margin: 5px;
+}
+
+.app-header p{
+  color: white;
+  margin: 5px;
+} 
+    .globe-logo{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, #8ee7ff, #0875bd, #003b70);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  margin:10px auto;
+  box-shadow:0 4px 10px #555;
+}
+</style>
+
+  <title>LAND AREA CALCULATOR </title>    
+  </head>    
+  <body>    
+<div id="welcome">
+
+  <div class="logo">
+    <div class="logo-icon">🌍</div>
+    <h1>GeoLand</h1>
+    <p>Calculator</p>
+  </div>
+
+  <h1>GeoLand Calculator</h1>
+
+  <p>Smart Surveying & Land Measurement</p>
+
+  <div class="welcome-features">
+    <p>📐 Calculate Area (m²)</p>
+    <p>🌍 Convert to Hectares (ha)</p>
+    <p>📏 Measure Perimeter (m)</p>
+  </div>
+
+  <p class="welcome-description">
+    Measure land easily and accurately with GeoLand.
+  </p>
+
+  <button onclick="startApp()">Get Started</button>
+
+</div>
+<button onclick="goHome()">🏠 Home</button>
+  <div class="app-header">
+    <div class="globe-logo">🌍</div>
+  <p>Smart Surveying & Land Measurement</p>
+</div>
+<h1 class="appTitle">GeoLand Calculator</h1>
+<p class="subtitle">Land Area & Perimeter</p>
+ <select id="shape">  
+  <option value="rectangle">Rectangle</option>  
+  <option value="triangle">Triangle</option>  
+  <option value="parallelogram">Parallelogram</option>  
+  <option value="trapezium">Trapezium</option>  
+  <option value="circle">Circle</option>  
+  <option value="polygon">Polygon</option>  
+ </select>  
+  <div id="shapeimage"></div>  
+  <div id="rectangle">  
+  <p>enter length in metres :</p>    
+  <input type="number"id="length">    
+   <p>enter width in metres : </p>    
+  <input type="number"id="width">   
+  </div>  
+  <div id="baseinputs">  
+   <p>enter base in the metres:</p>    
+  <input type="number" id="base">   
+  </div>  
+  <div id="heightinputs">  
+  <p>enter height in metres</p>    
+  <input type="number" id="height">    
+  </div>  
+  <div id="sideinputs">  
+  <p>enter side in metres</p>    
+  <input type="number" id="side">    
+  </div>  
+  <div id="trapeziuminputs">  
+  <p>enter the first base in metres</p>    
+  <input type="number" id="base1">    
+  <p>enter the second base in meters</p>    
+  <input type="number" id="base2">    
+  <p>enter left side in metres</p>    
+  <input type="number" id="leftside">    
+  <p>enter right side in metres</p>    
+  <input type="number" id="rightside">    
+  </div>  
+  <div id="circleinputs">  
+  <p>enter radius in metres</p>    
+  <input type="number" id="radius">    
+  </div>    <div id="polygonpoints">    
+  <p>point A </p>    
+  <input type="number" id="x1"placeholder="x1">    
+  <input type="number" id="y1"placeholder="y1">    
+  <p>point B </p>    
+  <input type="number" id="x2"placeholder="x2">    
+  <input type="number" id="y2"placeholder="y2">    
+  <p>point C </p>    
+  <input type="number" id="x3"placeholder="x3">    
+  <input type="number" id="y3"placeholder="y3">    
+  <p>point D </p>    
+  <input type="number" id="x4"placeholder="x4">    
+  <input type="number" id="y4"placeholder="y4">    
+  </div>  
+    <br><br>     
+   <button onclick="calculateShape()">Calculate</button>  
+  <button id="addbutton" onclick="addPoint()">Add Point</button>  
+  <button onclick="resetcalculator()">Reset</button>  
+    <h2>■CALCULATION RESULT:</h2>  
+    <div id="rectResult"class="shaperesult">  
+    <h2>Rectangle Result:</h2>    
+    <p id="result"></p>    
+    <p id="hectare"></p>    
+    <p id="perimeter"></p>    
+    </div>  
+    <div id="triResult"class="shaperesult">  
+    <h2>Triangle Result:</h2>    
+    <p id="triangle"></p>    
+    <p id="trianglehectare"></p>    
+    <p id="triangleperimeter"></p>    
+<p id="triangleperimeter2"></p>    
+  </div>  
+  <div id="paraResult"class="shaperesult">  
+<h2>parallegram result:</h2>    
+<p id="parallelogramarea"></p>    
+<p id="parallelogramhectare"></p>    
+<p id="parallelogramperimeter"></p>    
+  </div>  
+  <div id="trapResult"class="shaperesult">  
+<h2>Trapezium Result:</h2>    
+<p id="trapeziumarea"></p>    
+<p id="trapeziumhectare"></p>    
+<p id="trapeziumperimeter"></p>    
+  </div>  
+  <div id="circResult"class="shaperesult">  
+<h2>Circle Result:</h2>    
+<p id="circlearea"></p>    
+<p id="circlehectare"></p>    
+<p id="circleperimeter"></p>    
+  </div>  
+  <div id="polyResult"class="shaperesult">  
+<h2>Polygon Result:</h2>  
+<p id="polygonarea"></p>  
+<p id="polygonhectare"></p>  
+<p id="polygonperimeter"></p>  
+  </div>  
+<script>  
+function calculate(){  
+  let length = Number(document.getElementById("length").value);  
+  let width = Number(document.getElementById("width").value);  if(length <= 0 || width <= 0){
+alert("Please enter valid positive numbers.");
+return;
+}
+
+let area = length * width;
+let hectare = area / 10000;
+let perimeter = 2 * (length + width);
+
+document.getElementById("result").innerHTML =
+"1. Area = " + area.toFixed(2) + " m²";
+
+document.getElementById("hectare").innerHTML =
+"2. Hectare = " + hectare.toFixed(6) + " ha";
+
+document.getElementById("perimeter").innerHTML =
+"3. Perimeter = " + perimeter.toFixed(2) + " m";
+}
+
+function triangle(){
+let base = Number(document.getElementById("base").value);
+let height = Number(document.getElementById("height").value);
+let side = Number(document.getElementById("side").value);
+
+if(base <= 0 || height <= 0){
+alert("Please enter valid positive numbers.");
+return;
+}
+
+let area = (base * height) / 2;
+let hectare = area / 10000;
+let c = Math.sqrt(base * base + height * height);
+let perimeter = base + height + c;
+
+document.getElementById("triangle").innerHTML =
+"1. Area = " + area.toFixed(2) + " m²";
+
+document.getElementById("trianglehectare").innerHTML =
+"2. Hectare = " + hectare.toFixed(6) + " ha";
+
+document.getElementById("triangleperimeter").innerHTML =
+"3. Right triangle perimeter = " + perimeter.toFixed(2) + " m";
+
+if(side > 0){
+let perimeter2 = base + height + side;
+
+document.getElementById("triangleperimeter2").innerHTML =  
+  "4. Triangle perimeter = " + perimeter2.toFixed(2) + " m";
+
+}else{
+document.getElementById("triangleperimeter2").innerHTML = "";
+}
+}
+
+function parallelogram(){
+let base = Number(document.getElementById("base").value);
+let height = Number(document.getElementById("height").value);
+let side = Number(document.getElementById("side").value);
+
+if(base <= 0 || height <= 0 || side <= 0){
+alert("Please enter valid positive numbers.");
+return;
+}
+
+let area = base * height;
+let hectare = area / 10000;
+let perimeter = 2 * (base + side);
+
+document.getElementById("parallelogramarea").innerHTML =
+"1. Area = " + area.toFixed(2) + " m²";
+
+document.getElementById("parallelogramhectare").innerHTML =
+"2. Hectare = " + hectare.toFixed(6) + " ha";
+
+document.getElementById("parallelogramperimeter").innerHTML =
+"3. Perimeter = " + perimeter.toFixed(2) + " m";
+}
+
+function trapezium(){
+let a = Number(document.getElementById("base1").value);
+let b = Number(document.getElementById("base2").value);
+let height = Number(document.getElementById("height").value);
+let c = Number(document.getElementById("leftside").value);
+let d = Number(document.getElementById("rightside").value);
+
+if(a <= 0 || b <= 0 || height <= 0 || c <= 0 || d <= 0){
+alert("Please enter valid positive numbers.");
+return;
+}
+
+let area = ((a + b) * height) / 2;
+let hectare = area / 10000;
+let perimeter = a + b + c + d;
+
+document.getElementById("trapeziumarea").innerHTML =
+"1. Area = " + area.toFixed(2) + " m²";
+
+document.getElementById("trapeziumhectare").innerHTML =
+"2. Hectare = " + hectare.toFixed(6) + " ha";
+
+document.getElementById("trapeziumperimeter").innerHTML =
+"3. Perimeter = " + perimeter.toFixed(2) + " m";
+}
+
+function circle(){
+let radius = Number(document.getElementById("radius").value);
+
+if(radius <= 0){
+alert("Please enter valid positive numbers.");
+return;
+}
+
+let area = Math.PI * radius * radius;
+let hectare = area / 10000;
+let perimeter = 2 * Math.PI * radius;
+
+document.getElementById("circlearea").innerHTML =
+"1. Area = " + area.toFixed(2) + " m²";
+
+document.getElementById("circlehectare").innerHTML =
+"2. Hectare = " + hectare.toFixed(6) + " ha";
+
+document.getElementById("circleperimeter").innerHTML =
+"3. Perimeter = " + perimeter.toFixed(2) + " m";
+}
+
+let pointcount = 4;
+  function addPoint(){
+  pointcount++;
+
+  let container = document.getElementById("polygonpoints");
+
+  container.insertAdjacentHTML("beforeend", `
+    <p>Point ${pointcount}</p>
+
+    <input type="number" class="polygonx"
+      placeholder="X${pointcount}">
+
+    <input type="number" class="polygony"
+      placeholder="Y${pointcount}">
+  `);
+}
+function polygon(){
+
+let inputs = document.querySelectorAll(
+"#polygonpoints input"
+);
+
+let x = [];
+let y = [];
+
+for(let i = 0; i < inputs.length; i += 2){
+
+if(inputs[i].value === "" ||  
+   inputs[i+1].value === ""){  
+  alert("Please enter all coordinates.");  
+  return;  
+}  
+
+x.push(Number(inputs[i].value));  
+y.push(Number(inputs[i+1].value));
+
+}
+
+let sum = 0;
+let perimeter = 0;
+let n = x.length;
+
+for(let i = 0; i < n; i++){
+
+let j = (i + 1) % n;  
+
+sum += x[i] * y[j] - y[i] * x[j];  
+
+perimeter += Math.sqrt(  
+  (x[j]-x[i])**2 + (y[j]-y[i])**2  
+);
+
+}
+
+let area = Math.abs(sum) / 2;
+let hectare = area / 10000;
+drawPolygon(x, y);
+document.getElementById("polygonarea").innerHTML =
+"1. Area = " + area.toFixed(2) + " m²";
+
+document.getElementById("polygonhectare").innerHTML =
+"2. Hectare = " + hectare.toFixed(6) + " ha";
+
+document.getElementById("polygonperimeter").innerHTML =
+"3. Perimeter = " + perimeter.toFixed(2) + " m";
+}
+function drawPolygon(x, y){
+
+let minX = Math.min(...x);
+let maxX = Math.max(...x);
+let minY = Math.min(...y);
+let maxY = Math.max(...y);
+
+let scale = 180 / Math.max(
+maxX - minX,
+maxY - minY,
+1
+);
+
+let points = "";
+let labels = "";
+
+for(let i = 0; i < x.length; i++){
+
+let px = 30 + (x[i] - minX) * scale;  
+let py = 210 - (y[i] - minY) * scale;  
+
+points += `${px},${py} `;  
+
+labels += `  
+  <circle cx="${px}" cy="${py}"  
+    r="3" fill="black"/>  
+
+  <text x="${px + 5}" y="${py - 5}"  
+    fill="black" font-size="12">  
+    ${i + 1}  
+  </text>  
+`;
+
+}
+
+document.getElementById("shapeimage")
+.innerHTML = `
+<svg width="240" height="240"  
+viewBox="0 0 240 240">
+
+<defs>  
+    <pattern id="grid"  
+      width="20" height="20"  
+      patternUnits="userSpaceOnUse">  
+
+      <path d="M 20 0 L 0 0 0 20"  
+        fill="none"  
+        stroke="gray"  
+        stroke-width="0.5"/>  
+    </pattern>  
+  </defs>  
+
+  <rect width="240" height="240"  
+    fill="url(#grid)"/>  
+
+  <polygon points="${points}"  
+    fill="lightgreen"  
+    fill-opacity="0.5"  
+    stroke="darkgreen"  
+    stroke-width="3"/>  
+
+  ${labels}  
+
+</svg>
+
+`;
+}
+function resetcalculator(){
+
+document.querySelectorAll("input")
+.forEach(function(input){
+input.value = "";
+});
+
+document.querySelectorAll(".shaperesult p")
+.forEach(function(p){
+p.innerHTML = "";
+});
+
+document.getElementById("shape").value =
+"rectangle";
+
+showShape();
+}
+function calculateShape(){
+
+let shape = document.getElementById("shape").value;
+
+if(shape === "rectangle"){
+calculate();
+}
+else if(shape === "triangle"){
+triangle();
+}
+else if(shape === "parallelogram"){
+parallelogram();
+}
+else if(shape === "trapezium"){
+trapezium();
+}
+else if(shape === "circle"){
+circle();
+}
+else if(shape === "polygon"){
+polygon();
+}
+}
+function showShape(){
+let shape = document.getElementById("shape").value;
+document.querySelectorAll(".shaperesult")
+.forEach(function(result){
+result.style.display = "none";
+});
+let resultIds = {
+rectangle: "rectResult",
+triangle: "triResult",
+parallelogram: "paraResult",
+trapezium: "trapResult",
+circle: "circResult",
+polygon: "polyResult"
+};
+
+document.getElementById(resultIds[shape])
+.style.display = "block";
+
+let image = document.getElementById("shapeimage");
+let drawings = {
+rectangle: `
+<rect x="20" y="20"  
+width="160" height="90"/>
+
+  <g fill="black" stroke="none" font-size="14">  
+    <text x="75" y="125">Length</text>  <text x="12" y="65"  
+  text-anchor="middle"  
+  transform="rotate(-90 12 65)">  
+  Width  
+</text>
+
+  </g>  
+`,   
+  triangle: `  
+  <polygon points="100,10 15,115 185,115"/>  <line x1="100" y1="10" x2="100" y2="115"  
+stroke="black" stroke-dasharray="5,5"/>
+
+  <g fill="black" stroke="none" font-size="12">  
+    <text x="100" y="128"  
+      text-anchor="middle">Base</text>  <text x="105" y="70">Height</text>  
+<text x="35" y="55">Side</text>
+
+  </g>  
+`,  
+  parallelogram: `  
+  <polygon points="50,20 190,20 150,110 10,110"/>  <line x1="50" y1="20" x2="50" y2="110"  
+stroke="black" stroke-dasharray="5,5"/>
+
+  <g fill="black" stroke="none" font-size="12">  <text x="80" y="125">Base</text>  
+
+<text x="55" y="65">Height</text>  
+
+<text x="155" y="65">Side</text>
+
+  </g>  
+`,  
+    trapezium: `  
+  <polygon points="60,20 140,20 190,110 10,110"/>  
+  <line x1="100" y1="20" x2="100" y2="110"  
+    stroke="black" stroke-dasharray="5,5"/>  
+  <g fill="black" stroke="none" font-size="12">  
+    <text x="85" y="14">Base 1</text>  
+    <text x="80" y="126">Base 2</text>  
+    <text x="105" y="65">Height</text>  
+  </g>  
+`,  
+    circle: `  
+  <circle cx="100" cy="65" r="55"/>  <circle cx="100" cy="65" r="3"  
+fill="black" stroke="none"/>
+
+<line x1="100" y1="65" x2="155" y2="65"  
+stroke="black" stroke-width="2"/>
+
+<text x="125" y="58" fill="black"  
+stroke="none" font-size="12"  
+text-anchor="middle">Radius</text>
+`,  
+     polygon: `
+     <polygon
+       points="40,20 140,10 190,70 120,120 15,95"/>
+
+      <g fill="black" stroke="none" font-size="12">
+        <text x="25" y="15">A</text>
+        <text x="145" y="10">B</text>
+        <text x="192" y="70">C</text>
+        <text x="120" y="128">D</text>
+        <text x="2" y="100">E</text>
+      </g>
+    `
+  };  
+if(shape !== "polygon"){
+  image.innerHTML = `
+    <svg width="200" height="130"
+      fill="lightgreen"
+      stroke="darkgreen"
+      stroke-width="3">
+      ${drawings[shape]}
+    </svg>
+  `;
+}
+else{
+  image.innerHTML = "";
+} 
+  function show(id, condition){  
+    document.getElementById(id).style.display =  
+      condition ? "block" : "none";  
+  }  show("rectangle", shape === "rectangle");
+
+show("baseinputs",
+shape === "triangle" ||
+shape === "parallelogram");
+
+show("heightinputs",
+shape === "triangle" ||
+shape === "parallelogram" ||
+shape === "trapezium");
+
+show("sideinputs",
+shape === "triangle" ||
+shape === "parallelogram");
+
+show("trapeziuminputs", shape === "trapezium");
+
+show("circleinputs", shape === "circle");
+
+show("polygonpoints", shape === "polygon");
+show("addbutton", shape === "polygon");
+}
+document.getElementById("shape")
+.addEventListener("change", showShape);
+document.getElementById("polygonpoints")
+.addEventListener("input", function(){
+
+let inputs = document.querySelectorAll(
+"#polygonpoints input"
+);
+
+let x = [];
+let y = [];
+
+for(let i = 0; i < inputs.length; i += 2){
+
+if(inputs[i].value === "" ||  
+   inputs[i+1].value === ""){  
+
+  document.getElementById("shapeimage")  
+  .innerHTML = "";  
+
+  return;  
+}  
+
+x.push(Number(inputs[i].value));  
+y.push(Number(inputs[i+1].value));
+
+}
+
+if(x.length >= 3){
+drawPolygon(x, y);
+}
+
+});
+showShape();
+function startApp(){
+document.getElementById("welcome")
+.style.display = "none";
+}
+  function goHome(){
+  document.getElementById("welcome")
+  .style.display = "flex";
+
+  window.scrollTo(0, 0);
+}
+ if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js")
+      .then(function() {
+        console.log("GeoLand is ready!");
+      })
+      .catch(function(error) {
+        console.log("Service Worker error:", error);
+      });
+  });
+} 
+</script>
+
+</body>  
+</html>  
