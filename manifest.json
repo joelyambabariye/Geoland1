@@ -2,27 +2,29 @@
   "name": "GeoLand",
   "short_name": "GeoLand",
   "start_url": "/Geoland1/",
+  "scope": "/Geoland1/",
+  "id": "/Geoland1/",
   "display": "standalone",
   "background_color": "#add8e6",
   "theme_color": "#006400",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
-  ],
-  "description": "GeoLand is a land measurement and surveying application that helps users calculate land areas using geometric shapes and coordinates. It provides simple tools for land measurement and geographical calculations.",
-  "id": "/Geoland1/",
+  "description": "GeoLand is a land measurement and surveying application for calculating land areas using geometric shapes and coordinates.",
   "dir": "ltr",
-  "scope": "/GeoLand1/",
   "lang": "en",
   "orientation": "any",
-  "display_override": [
-    "standalone",
-    "window-controls-overlay"
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ],
-  "prefer_related_applications": false,
   "categories": [
     "education",
     "utilities"
